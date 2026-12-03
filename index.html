@@ -135,6 +135,7 @@ body{
 
 <div id="ov" class="h"><div id="mb"></div></div>
 
+<script src="complete.js?v=1"></script>
 <script>
 'use strict';
 
@@ -279,6 +280,7 @@ function updS(){
   document.getElementById('thStock2').textContent=`${S.hits.stock[2]}回`;
   document.getElementById('thStock1').textContent=`${S.hits.stock[1]}回`;
   document.getElementById('thStock0').textContent=`${S.hits.stock[0]}回`;
+  Complete.update();
 }
 
 let _detailOpen=false;
@@ -297,7 +299,7 @@ function ensureBalls(){
   }
   return true;
 }
-function consume(){S.balls-=S.bps; S.cur++; S.ttl++;}
+function consume(){S.balls-=S.bps; S.cur++; S.ttl++; Complete.update();}
 function award(n){S.balls+=n; S.recovB+=n;}
 
 function addH(t,c=''){
@@ -888,6 +890,7 @@ function showSettle(){
 }
 
 newState();
+Complete.setup({ getDiff: () => S.balls - S.investB, onRestart: () => location.reload() }); // コンプリート機能
 document.getElementById('game').classList.add('active');
 updS();
 </script>
