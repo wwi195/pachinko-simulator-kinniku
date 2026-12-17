@@ -69,6 +69,16 @@ body{
 .hi{font-size:11px;color:#888;padding:3px 0;border-bottom:1px solid #1e1e1e;line-height:1.4;}
 .hi.hit{color:var(--gold);}
 .hi.inv{color:#666;}
+/* 数字演出（CSSで描く。画像は使わない） */
+.fxn{position:relative;width:100%;max-width:300px;height:130px;margin:0 auto 14px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;animation:fxnIn .45s cubic-bezier(.2,1.6,.4,1)}
+.fxn-fire{background:radial-gradient(ellipse at 50% 60%,#ffd34d 0%,#ff7a1a 35%,#c4160b 70%,#3a0503 100%)}
+.fxn-blue{background:radial-gradient(ellipse at 50% 50%,#2f7dff 0%,#0b3fb0 45%,#05123d 100%)}
+.fxn-emblem{background:url(images/v-emblem.webp) center/cover no-repeat,repeating-conic-gradient(from 0deg at 50% 0%,#ffe066 0deg 6deg,#ff8a00 6deg 12deg)}
+.fxn span{font-family:'Arial Black',Impact,'Helvetica Neue',sans-serif;font-weight:900;font-style:italic;letter-spacing:-2px;line-height:1.1;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px}
+.fxn-chrome span{font-size:96px;background-image:linear-gradient(180deg,#f4fbff 0%,#8fd3ff 28%,#1356e0 50%,#0a2f9a 56%,#62c4ff 75%,#e6f6ff 100%);-webkit-text-stroke:3px #06143f;filter:drop-shadow(0 0 6px #7fd0ff) drop-shadow(0 3px 0 #06143f)}
+.fxn-rainbow{align-items:flex-end}
+.fxn-rainbow span{font-size:68px;background-image:linear-gradient(90deg,#ff3b3b,#ffb02e,#ffe83b,#3dff6e,#36d2ff,#8a5bff,#ff4fd8);-webkit-text-stroke:2px #5a1200;filter:drop-shadow(0 0 4px #ffffffaa) drop-shadow(0 3px 0 #5a1200)}
+@keyframes fxnIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
@@ -428,6 +438,11 @@ function imgFallback(imgEl){
   imgEl.style.display='none';
   imgEl.parentElement.innerHTML=imgEl.dataset.fallback.replace(/\n/g,'<br>');
 }
+// 数字演出：kind=chrome（青いクローム、bg=fire/blue）／rainbow（虹色、Vエンブレム背景）
+function fxNum(text,kind,bg){
+  return `<div class="fxn fxn-${kind} fxn-${bg}" role="img" aria-label="${text}"><span>${text}</span></div>`;
+}
+
 function imgDiv(src,fallback){
   const safeFallback=fallback.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
   return `<div class="pi" style="width:100%;max-width:300px;height:130px;background:#181818;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#444;font-size:11px;line-height:1.6;text-align:center;margin:0 auto 14px;border:1px dashed #333"><img src="${src}" alt="" data-fallback="${safeFallback}" style="max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px" onload="this.parentElement.style.border='none';this.parentElement.style.background='transparent'" onerror="imgFallback(this)"></div>`;
@@ -529,7 +544,7 @@ async function endRush(){
 function tmSenyouIn(bulkEligible){
   const bulkBtn=bulkEligible?`<button class="bok" style="flex:1;background:#1e1e1e;color:#999;border:1px solid #444" onclick="chooseFillBulk()">保留5個を一気に貯める</button>`:'';
   return `
-  ${imgDiv('images/senyou_in.png','専用モード突入\n画像プレースホルダー')}
+  ${fxNum('66','chrome','fire')}
   <div class="mt" style="color:var(--ring)">🔥 チャンス！保留チャージ！</div>
   <div style="display:flex;gap:10px;margin-top:8px">
     <button class="bok" style="flex:1" onclick="chooseFillOneByOne()">次へ →</button>
@@ -551,15 +566,14 @@ function tmJudgeButton(){return `
   <button class="bok" onclick="closeM()">ジャッジ！</button>`;}
 
 function tmAtariIn(){return `
-  ${imgDiv('images/soroi.png','図柄揃い\n画像プレースホルダー')}
+  ${fxNum('22','chrome','blue')}
   <div class="mt" style="color:var(--gold)">🎯 あたり</div>
   <button class="bok" onclick="closeM()">バトル開始</button>`;}
 
 function tmVImage(hitCount){
   const vLabel=(hitCount-1)*C.B_UNIT_GROSS;
-  const src=`images/v${vLabel}.png`;
   return `
-  ${imgDiv(src,'V'+vLabel+'\n画像プレースホルダー')}
+  ${fxNum(vLabel,'rainbow','emblem')}
   <div class="mt" style="color:var(--gold)">V${vLabel}!</div>
   <button class="bok" onclick="closeM()">次へ →</button>`;
 }
