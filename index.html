@@ -79,6 +79,17 @@ body{
 .fxn-rainbow{align-items:flex-end}
 .fxn-rainbow span{font-size:68px;background-image:linear-gradient(90deg,#ff3b3b,#ffb02e,#ffe83b,#3dff6e,#36d2ff,#8a5bff,#ff4fd8);-webkit-text-stroke:2px #5a1200;filter:drop-shadow(0 0 4px #ffffffaa) drop-shadow(0 3px 0 #5a1200)}
 @keyframes fxnIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+/* 差し替え待ちの仮演出：オリジナル画像（images/*.webp）が届けば自動でその画像が上に出る */
+.fxp{background-image:var(--fx-bg);background-size:cover;background-position:center}
+.fxp-villain{--fx-bg:radial-gradient(ellipse at 50% 70%,#ff4fd8 0%,#6a1b9a 35%,#1a0628 100%);animation:fxnIn .45s cubic-bezier(.2,1.6,.4,1),fxFlash 1.2s steps(2) infinite}
+.fxp-lever{--fx-bg:radial-gradient(circle at 50% 50%,#ff8ad8 0%,#5a1050 60%,#1a0618 100%)}
+.fxp-rush{--fx-bg:repeating-conic-gradient(from 0deg at 50% 60%,#ffb02e 0deg 8deg,#2fcf6a 8deg 16deg)}
+.fxp-vfla{--fx-bg:radial-gradient(ellipse at 50% 85%,#444 0%,#111 60%,#000 100%)}
+.fx-lever{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#c9ced6 35%,#7a808a 75%,#4a4f57 100%);border:8px solid #ffd60a;box-shadow:0 0 22px 6px rgba(255,80,220,.8);animation:fxPress .6s ease-in-out infinite alternate}
+.fx-v{width:120px;height:96px;background:linear-gradient(90deg,#ff3b3b,#ffb02e,#ffe83b,#3dff6e,#36d2ff,#8a5bff,#ff4fd8);clip-path:polygon(0 0,28% 0,50% 62%,72% 0,100% 0,62% 100%,38% 100%);filter:drop-shadow(0 0 10px #fff);animation:fxGlow .5s ease-in-out infinite alternate}
+@keyframes fxFlash{0%{filter:brightness(1)}50%{filter:brightness(1.5)}}
+@keyframes fxPress{from{transform:scale(1)}to{transform:scale(.9)}}
+@keyframes fxGlow{from{filter:drop-shadow(0 0 4px #fff) brightness(1)}to{filter:drop-shadow(0 0 14px #fff) brightness(1.3)}}
 </style>
 </head>
 <body>
@@ -443,6 +454,11 @@ function fxNum(text,kind,bg){
   return `<div class="fxn fxn-${kind} fxn-${bg}" role="img" aria-label="${text}"><span>${text}</span></div>`;
 }
 
+// 差し替え待ちの仮演出。bg の画像があればそれを、無ければCSSの背景と中身を表示
+function fxPic(bg,cls,inner){
+  return `<div class="fxn fxp ${cls}" role="img" aria-label="演出" style="background-image:url('images/${bg}'),var(--fx-bg)">${inner}</div>`;
+}
+
 function imgDiv(src,fallback){
   const safeFallback=fallback.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
   return `<div class="pi" style="width:100%;max-width:300px;height:130px;background:#181818;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#444;font-size:11px;line-height:1.6;text-align:center;margin:0 auto 14px;border:1px dashed #333"><img src="${src}" alt="" data-fallback="${safeFallback}" style="max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px" onload="this.parentElement.style.border='none';this.parentElement.style.background='transparent'" onerror="imgFallback(this)"></div>`;
@@ -454,12 +470,12 @@ function tmSenbare(spin){return `
   <button class="bok" onclick="closeM()">次へ →</button>`;}
 
 function tmLevaburu(){return `
-  ${imgDiv('images/levaburu.png','レバブル演出\n画像プレースホルダー')}
+  ${fxPic('lever.webp','fxp-lever','<div class="fx-lever"></div>')}
   <div class="mt" style="color:var(--ring)">💪 レバブル出現！</div>
   <button class="bok" onclick="closeM()">次へ →</button>`;}
 
 function tmVfla(){return `
-  ${imgDiv('images/vfla.png','Vフラ演出\n画像プレースホルダー')}
+  ${fxPic('v-crystal.webp','fxp-vfla','<div class="fx-v"></div>')}
   <div class="mt" style="color:var(--gold)">✨ Vフラ発生！</div>
   <button class="bok" onclick="closeM()">ジャッジへ →</button>`;}
 
@@ -484,7 +500,7 @@ function tmRushChallenge(){return `
   <button class="bok" onclick="closeM()">RUSHチャレンジ！</button>`;}
 
 function tmRushResult(win){return win?`
-  ${imgDiv('images/rush_in.png','RUSH突入\n画像プレースホルダー')}
+  ${fxPic('rush-hero.webp','fxp-rush','')}
   <div class="mt" style="color:var(--gold)">🎉 RUSH突入！</div>
   <div class="ms2">ST${C.RUSH_ST}回転</div>
   <button class="bok" onclick="closeM()">RUSHへ →</button>`:`
@@ -561,7 +577,7 @@ function tmStockFill(n){return `
   <button class="bok" onclick="closeM()">次へ →</button>`;}
 
 function tmJudgeButton(){return `
-  ${imgDiv('images/hozon_judge.png','ジャッジ\n画像プレースホルダー')}
+  ${fxPic('villain-shadow.webp','fxp-villain','')}
   <div class="mt" style="color:var(--gold)">保留5個 貯まりました！</div>
   <button class="bok" onclick="closeM()">ジャッジ！</button>`;}
 
