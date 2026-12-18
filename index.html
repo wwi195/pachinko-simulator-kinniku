@@ -2,6 +2,18 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://pachi-fukabori.com/kinniku/">
+<!-- 本番は pachi-fukabori-top の kinniku/。GitHub Pages の旧リンクだけ転送。 -->
+<script>
+  if (location.hostname === 'wwi195.github.io') {
+    const next = new URL('https://pachi-fukabori.com/kinniku/');
+    next.search = location.search;
+    if (!next.searchParams.has('sa_ref')) next.searchParams.set('sa_ref', document.referrer || '');
+    next.hash = location.hash;
+    location.replace(next.href);
+  }
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://pachi-fukabori.com/kinniku/"></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>eフィーバーキン肉マン 疑似遊技シミュレーター</title>
 <style>
